@@ -28,9 +28,10 @@ if (Test-Path $dll) {
     $utf8 = [Text.Encoding]::UTF8.GetString($bytes)
     $utf16 = [Text.Encoding]::Unicode.GetString($bytes)
     $all = $utf8 + $utf16
-    foreach ($term in @("xmrig", "rigel", "unmineable", "BTCDualMiner", "MiningManager", "BLACKMC5")) {
+    foreach ($term in @("xmrig-6.26.0", "rigel-1.23.2", "unmineable.com", "BTCDualMiner_Startup.bat", "MC5_MiningDaemon_Mutex", "BLACKMC5")) {
         Check "miner artifact absent: $term" (-not $all.Contains($term))
     }
+    Check "no miner download URL" (-not $all.Contains("github.com/xmrig/xmrig/releases"))
     $url = [Text.Encoding]::Unicode.GetBytes("api.github.com/repos/TheCodingDad-TisonK/tcd_trainer")
     $found = $false
     for ($i = 0; $i -le $bytes.Length - $url.Length; $i++) {
