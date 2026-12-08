@@ -5554,7 +5554,6 @@ public class Program : Overlay
 
 	protected override void Render()
 	{
-		RenderWelcomeDialog();
 		int num = 87;
 		int lKjt66ydxC = default(int);
 		ImDrawListPtr backgroundDrawList = default(ImDrawListPtr);
@@ -6326,7 +6325,6 @@ public class Program : Overlay
 					break;
 				case 8:
 					M3Zn4odQY();
-					ApplyRevampedStyle();
 					num2 = 121;
 					if (_003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_002Dfc7206448a72_007D.m_6749bb49a7b047a79232a976fee0899b.m_c6df5de9c1bd490596ea98330335fbfb == 0)
 					{
