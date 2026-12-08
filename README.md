@@ -1,79 +1,53 @@
-# tcd_trainer — revamped mc5_tainerv2 rebuild
+# tcd_trainer
 
-Private development repository for a revamped source-level rebuild of the `mc5_tainerv2` plugin, renamed to `tcd_trainer`.
+Rebuilt version of the `mc5_tainerv2` trainer. The original binary was a .NET 8 single-file executable that also contained a hidden crypto miner. This repository keeps the trainer overlay and removes the miner payload.
 
-The original shipped as a .NET 8 single-file Windows executable (`mc5_tainerv2.exe`).
-The real application code is an embedded managed assembly, `mc5_tainerv2.dll`, which was
-recovered from the single-file bundle and decompiled. This repository holds the
-reconstructed source, the original extracted artifacts for verification, and the build
-script.
+## Changes from the original
 
-## Status
+- Removed the `btc2` miner: `MiningManager`, `MinerLocator`, `HardwareDetector`, `HardwareProfile`, `AppSettings` and `AutoStartManager`, plus all references in `Program.cs`.
+- No miner downloads, hidden processes, startup batch file or mining command-line flags.
+- Renamed the executable, assembly, window title and console title to `tcd_trainer`. The single-instance mutex is `TCD_Trainer_Mutex`.
+- Added a startup welcome dialog that explains the rebuild and the miner removal.
+- Replaced the ImGui theme with a midnight-blue style.
+- Updater now checks `TheCodingDad-TisonK/tcd_trainer` releases instead of the original repository.
 
-- [x] Bundle unpacked; original managed assembly recovered (`artifacts/mc5_tainerv2.dll`)
-- [x] Dependency versions recovered from `mc5_tainerv2.deps.json`
-- [x] Decompiled source imported, miner subsystem removed, and building cleanly
-- [x] Verified rebuilt DLL contains no miner strings or miner types
-- [ ] Output compared instruction-by-instruction against the original assembly
-
-## Layout
-
-| Path | Purpose |
-| --- | --- |
-| `src/mc5_tainerv2/` | Reconstructed C# source and project file |
-| `artifacts/` | Original extracted DLL, dependency manifest, runtime config and assets (do not edit) |
-| `docs/REVERSE-ENGINEERING.md` | Evidence and analysis notes |
-| `build.bat` | One-command Release build; copies the plugin to `dist/tcd_trainer/` |
-
-## Prerequisites
+## Requirements
 
 - Windows x64
-- .NET SDK 8.0 (the original targets `net8.0`, `win-x64`)
-- NuGet access for the package versions listed in `src/mc5_tainerv2/tcd_trainer.csproj`
+- .NET 8 SDK
+- NuGet access for the packages in `src/mc5_tainerv2/tcd_trainer.csproj`
 
 ## Build
+
+Run:
 
 ```bat
 build.bat
 ```
 
-The script restores/builds the project in Release mode and writes the resulting
-`tcd_trainer.dll` to `dist\tcd_trainer\`.
+The script restores, builds in Release for `win-x64`, and copies the output to `dist\tcd_trainer\`. `tcd_trainer.exe` needs the other files in that folder to run.
 
-## Verification
+## Repository layout
 
-The original managed assembly SHA-256 is recorded in `docs/REVERSE-ENGINEERING.md`.
-Keep `artifacts/mc5_tainerv2.dll` unchanged so the reconstruction can be compared
-against it.
+| Path | Contents |
+| --- | --- |
+| `src/mc5_tainerv2/` | Reconstructed C# source and project file |
+| `artifacts/` | Extracted original assembly, dependency manifest, runtime config and assets |
+| `installer/` | Inno Setup script used to build the installer |
+| `.github/workflows/release.yml` | Release workflow |
+| `docs/REVERSE-ENGINEERING.md` | Evidence and analysis notes |
 
-## Revamp
+## Releases
 
-- Startup welcome dialog explaining the revamp and miner removal.
-- New midnight-blue ImGui menu style.
-- Trainer renamed to `tcd_trainer` (exe, window title, console title and mutex).
-- The built-in updater now targets `TheCodingDad-TisonK/tcd_trainer` GitHub releases.
-- `.github/workflows/release.yml` builds the project, compiles an Inno Setup installer
-  (`tcd_trainer_setup.exe`) and a portable ZIP, and attaches both to a published GitHub release.
-  The installer is generated from `installer\tcd_trainer.iss`.
+`.github/workflows/release.yml` runs when a GitHub release is published. It builds the project, compiles `tcd_trainer_setup.exe` from `installer/tcd_trainer.iss`, creates `tcd_trainer_portable.zip`, and attaches both files to the release. The workflow can also be run manually through `workflow_dispatch`; in that case the files are uploaded as workflow artifacts.
 
-## Removal of bundled miner
+The updater reads the GitHub releases API and picks the first Windows `.exe`, `.msi` or `.zip` asset. Publishing a release with the installer attached is enough for the updater to find it.
 
-The original binary contained a hidden crypto-miner in the `btc2` namespace:
-`MiningManager`, `MinerLocator`, `HardwareDetector`, `HardwareProfile`,
-`AppSettings` and `AutoStartManager`. It downloaded XMRig/Rigel, launched them
-hidden with `CreateNoWindow`, and created `BTCDualMiner_Startup.bat` in the
-Windows Startup folder. All of that code was removed from the reconstructed
-source; the overlay/trainer UI and memory features are retained. See
-`docs/REVERSE-ENGINEERING.md` for details and evidence.
+## Notes
 
-## Build notes
-
-- `SixLabors.ImageSharp` 3.0.2 (the original version) has known advisories; the build reports them as warnings.
+- `artifacts/mc5_tainerv2.dll` is the extracted original assembly and is kept only for comparison. Do not edit it.
+- `SixLabors.ImageSharp` 3.0.2 is the version used by the original build and has published advisories. NuGet reports them as warnings.
 - `InputSimulator` 1.0.4 targets .NET Framework, so NuGet reports a compatibility warning.
-- The generated async state machines and a few obfuscated helper types required small repairs to compile.
+- The obfuscated original needed source-level repairs to compile; these are listed in `docs/REVERSE-ENGINEERING.md`.
 
-## Scope
-
-This repository is for lawful research, interoperability and preservation of software
-you are authorized to examine. Do not use it to distribute or modify software you do not
-own or are not licensed to change.
+Use this code only on software you own or are authorized to modify.
