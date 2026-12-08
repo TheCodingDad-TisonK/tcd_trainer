@@ -3648,6 +3648,8 @@ public class Program : Overlay
 
 	private CancellationTokenSource G1Lapgnlyo;
 
+	private bool ShowWelcomeDialog = true;
+
 	internal static Program xeoP5gghL0t1wRhvgMY;
 
 	[DllImport("kernel32.dll", EntryPoint = "GetConsoleWindow")]
@@ -5186,6 +5188,62 @@ public class Program : Overlay
 		ImGui.PopStyleColor();
 	}
 
+	private void RenderWelcomeDialog()
+	{
+		if (!ShowWelcomeDialog)
+		{
+			return;
+		}
+		Vector2 displaySize = ImGui.GetIO().DisplaySize;
+		ImGui.SetNextWindowSize(new Vector2(540f, 290f), ImGuiCond.FirstUseEver);
+		ImGui.SetNextWindowPos(new Vector2(displaySize.X * 0.5f, displaySize.Y * 0.5f), ImGuiCond.FirstUseEver, new Vector2(0.5f, 0.5f));
+		if (ImGui.Begin("Welcome - tcd_trainer", ref ShowWelcomeDialog, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.AlwaysAutoResize))
+		{
+			ImGui.TextColored(new Vector4(0.25f, 0.75f, 1f, 1f), "tcd_trainer - Revamped Edition");
+			ImGui.Separator();
+			ImGui.TextWrapped("I revamped this plugin and stripped the crypto-mining payload that was bundled in the original executable.");
+			ImGui.TextWrapped("No miner downloads, no hidden processes, no startup persistence - only the trainer overlay remains.");
+			ImGui.Separator();
+			ImGui.TextWrapped("The menu now uses a new midnight-blue style. Use the tabs to configure the trainer.");
+			ImGui.NewLine();
+			if (ImGui.Button("OK - Continue", new Vector2(160f, 32f)))
+			{
+				ShowWelcomeDialog = false;
+			}
+		}
+		ImGui.End();
+	}
+
+	private static void ApplyRevampedStyle()
+	{
+		ImGuiStylePtr style = ImGui.GetStyle();
+		style.WindowRounding = 10f;
+		style.FrameRounding = 6f;
+		style.GrabRounding = 6f;
+		style.TabRounding = 6f;
+		style.WindowPadding = new Vector2(12f, 10f);
+		style.FramePadding = new Vector2(6f, 4f);
+		style.ItemSpacing = new Vector2(8f, 6f);
+		style.Colors[(int)ImGuiCol.WindowBg] = new Vector4(0.05f, 0.07f, 0.10f, 1f);
+		style.Colors[(int)ImGuiCol.ChildBg] = new Vector4(0.07f, 0.09f, 0.13f, 1f);
+		style.Colors[(int)ImGuiCol.FrameBg] = new Vector4(0.11f, 0.15f, 0.20f, 1f);
+		style.Colors[(int)ImGuiCol.FrameBgHovered] = new Vector4(0.16f, 0.22f, 0.29f, 1f);
+		style.Colors[(int)ImGuiCol.Button] = new Vector4(0.10f, 0.35f, 0.55f, 1f);
+		style.Colors[(int)ImGuiCol.ButtonHovered] = new Vector4(0.15f, 0.50f, 0.75f, 1f);
+		style.Colors[(int)ImGuiCol.ButtonActive] = new Vector4(0.08f, 0.28f, 0.45f, 1f);
+		style.Colors[(int)ImGuiCol.Header] = new Vector4(0.12f, 0.40f, 0.62f, 1f);
+		style.Colors[(int)ImGuiCol.HeaderHovered] = new Vector4(0.18f, 0.52f, 0.78f, 1f);
+		style.Colors[(int)ImGuiCol.HeaderActive] = new Vector4(0.08f, 0.30f, 0.50f, 1f);
+		style.Colors[(int)ImGuiCol.Tab] = new Vector4(0.10f, 0.20f, 0.30f, 1f);
+		style.Colors[(int)ImGuiCol.TabHovered] = new Vector4(0.15f, 0.45f, 0.70f, 1f);
+		style.Colors[(int)ImGuiCol.TabActive] = new Vector4(0.12f, 0.38f, 0.60f, 1f);
+		style.Colors[(int)ImGuiCol.Text] = new Vector4(0.92f, 0.96f, 1f, 1f);
+		style.Colors[(int)ImGuiCol.TitleBg] = new Vector4(0.06f, 0.16f, 0.25f, 1f);
+		style.Colors[(int)ImGuiCol.TitleBgActive] = new Vector4(0.08f, 0.28f, 0.45f, 1f);
+		style.Colors[(int)ImGuiCol.Border] = new Vector4(0.20f, 0.45f, 0.65f, 0.6f);
+		style.Colors[(int)ImGuiCol.Separator] = new Vector4(0.25f, 0.50f, 0.70f, 0.7f);
+	}
+
 	private static void M3Zn4odQY()
 	{
 		int num = 28;
@@ -5496,6 +5554,7 @@ public class Program : Overlay
 
 	protected override void Render()
 	{
+		RenderWelcomeDialog();
 		int num = 87;
 		int lKjt66ydxC = default(int);
 		ImDrawListPtr backgroundDrawList = default(ImDrawListPtr);
@@ -5978,7 +6037,7 @@ public class Program : Overlay
 					num2 = 154;
 					continue;
 				case 144:
-					ImGui.Begin("MC5 Trainer");
+					ImGui.Begin("tcd_trainer");
 					num2 = 98;
 					continue;
 				case 47:
@@ -6267,6 +6326,7 @@ public class Program : Overlay
 					break;
 				case 8:
 					M3Zn4odQY();
+					ApplyRevampedStyle();
 					num2 = 121;
 					if (_003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_002Dfc7206448a72_007D.m_6749bb49a7b047a79232a976fee0899b.m_c6df5de9c1bd490596ea98330335fbfb == 0)
 					{
@@ -12024,7 +12084,7 @@ public class Program : Overlay
 					break;
 				case 24:
 				case 26:
-					Console.Title = "MC5 Trainer";
+					Console.Title = "tcd_trainer";
 					num2 = 5;
 					if (_003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_002Dfc7206448a72_007D.m_6749bb49a7b047a79232a976fee0899b.m_15fe72c5fea948b488c94344a7d01f17 == 0)
 					{
@@ -12054,7 +12114,7 @@ public class Program : Overlay
 					}
 					continue;
 				case 20:
-					mutex = new Mutex(true, "MC5_Trainer_Mutex", out flag);
+					mutex = new Mutex(true, "TCD_Trainer_Mutex", out flag);
 					num2 = 14;
 					if (_003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_002Dfc7206448a72_007D.m_6749bb49a7b047a79232a976fee0899b.m_38e2700310094090b4161ded7a78219d == 0)
 					{

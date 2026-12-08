@@ -2,9 +2,9 @@
 setlocal EnableExtensions EnableDelayedExpansion
 cd /d "%~dp0"
 
-set "PROJECT=src\mc5_tainerv2\mc5_tainerv2.csproj"
+set "PROJECT=src\mc5_tainerv2\tcd_trainer.csproj"
 set "BUILDDIR=%~dp0build\plugin"
-set "DISTDIR=%~dp0dist\mc5_tainerv2"
+set "DISTDIR=%~dp0dist\tcd_trainer"
 
 echo [1/4] Checking prerequisites...
 where dotnet >nul 2>&1

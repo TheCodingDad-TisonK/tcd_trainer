@@ -75,8 +75,8 @@ Decompilation exposed a hidden cryptomining subsystem in namespace `btc2`:
   `--mining-only`, `--autostart`, `--background`, `-m`.
 
 All `btc2` files and every reference to them were removed from the reconstructed
-source. The single-instance mutex was renamed `MC5_Trainer_Mutex`, and the
-rebuilt `dist\mc5_tainerv2\mc5_tainerv2.dll` was byte-scanned: none of
+source. The single-instance mutex was renamed `TCD_Trainer_Mutex`, and the
+rebuilt `dist\tcd_trainer\tcd_trainer.dll` was byte-scanned: none of
 `xmrig`, `rigel`, `unmineable`, `BTCDualMiner`, the wallet address,
 `mining-only`, or `MiningManager` are present.
 
@@ -99,6 +99,6 @@ The obfuscated assembly needed these source-level repairs to compile:
 
 ## Target
 
-A 1:1 source rebuild: decompiled C# should compile to `mc5_tainerv2.dll` with the same
+A 1:1 source rebuild: decompiled C# should compile to `tcd_trainer.dll` with the same
 public surface, literals and CIL structure as the artifact above. Differences caused by
 compiler version must be checked, not assumed.

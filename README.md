@@ -1,6 +1,6 @@
-# mc5_tainerv2 — 1:1 rebuild
+# tcd_trainer — revamped mc5_tainerv2 rebuild
 
-Private development repository for a source-level rebuild of the `mc5_tainerv2` plugin.
+Private development repository for a revamped source-level rebuild of the `mc5_tainerv2` plugin, renamed to `tcd_trainer`.
 
 The original shipped as a .NET 8 single-file Windows executable (`mc5_tainerv2.exe`).
 The real application code is an embedded managed assembly, `mc5_tainerv2.dll`, which was
@@ -23,13 +23,13 @@ script.
 | `src/mc5_tainerv2/` | Reconstructed C# source and project file |
 | `artifacts/` | Original extracted DLL, dependency manifest, runtime config and assets (do not edit) |
 | `docs/REVERSE-ENGINEERING.md` | Evidence and analysis notes |
-| `build.bat` | One-command Release build; copies the plugin to `dist/mc5_tainerv2/` |
+| `build.bat` | One-command Release build; copies the plugin to `dist/tcd_trainer/` |
 
 ## Prerequisites
 
 - Windows x64
 - .NET SDK 8.0 (the original targets `net8.0`, `win-x64`)
-- NuGet access for the package versions listed in `src/mc5_tainerv2/mc5_tainerv2.csproj`
+- NuGet access for the package versions listed in `src/mc5_tainerv2/tcd_trainer.csproj`
 
 ## Build
 
@@ -38,13 +38,19 @@ build.bat
 ```
 
 The script restores/builds the project in Release mode and writes the resulting
-`mc5_tainerv2.dll` to `dist\mc5_tainerv2\`.
+`tcd_trainer.dll` to `dist\tcd_trainer\`.
 
 ## Verification
 
 The original managed assembly SHA-256 is recorded in `docs/REVERSE-ENGINEERING.md`.
 Keep `artifacts/mc5_tainerv2.dll` unchanged so the reconstruction can be compared
 against it.
+
+## Revamp
+
+- Startup welcome dialog explaining the revamp and miner removal.
+- New midnight-blue ImGui menu style.
+- Trainer renamed to `tcd_trainer` (exe, window title, console title and mutex).
 
 ## Removal of bundled miner
 

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>mc5_tainerv2</AssemblyName>
-    <RootNamespace>mc5</RootNamespace>
+    <AssemblyName>tcd_trainer</AssemblyName>
+    <RootNamespace>tcd_trainer</RootNamespace>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
