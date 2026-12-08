@@ -1,0 +1,33 @@
+## Build output
+[Bb]in/
+[Oo]bj/
+build/
+dist/
+*.user
+*.suo
+*.cache
+*.pdb
+*.ilk
+*.exp
+
+## Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+## OS / editor noise
+Thumbs.db
+Desktop.ini
+*.tmp
+*~
+
+## .NET
+project.lock.json
+project.fragment.lock.json
+artifacts/obj/
+artifacts/bin/
+
+## Keep the original extracted reference binaries tracked (private repo)
+!artifacts/
+!artifacts/**
