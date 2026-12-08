@@ -1374,7 +1374,7 @@ internal class xtfEylPVYa15FsoPQo9
 															case 12:
 															case 19:
 																result3 = awaiter4.GetResult();
-																if (result3 == null)
+																if (result3 == null || result3.ONFqlV0HYC == null || result3.Ddaq9nRDKR == null)
 																{
 																	throw new InvalidDataException("No release information was returned by GitHub.");
 																}

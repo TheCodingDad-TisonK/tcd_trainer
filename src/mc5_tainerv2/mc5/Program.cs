@@ -6088,8 +6088,7 @@ public class Program : Overlay
 						}
 						continue;
 					}
-					num2 = 134;
-					continue;
+					return;
 				case 161:
 					ImGui.SameLine();
 					num2 = 32;
