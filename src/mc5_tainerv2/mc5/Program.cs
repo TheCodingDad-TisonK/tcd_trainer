@@ -3500,7 +3500,7 @@ public class Program : Overlay
 
 	private bool I3wt90BV0u;
 
-	private bool WUWtSNudZt;
+	private bool WUWtSNudZt = true;
 
 	private bool fVZtI7hO4r;
 
@@ -6088,7 +6088,6 @@ public class Program : Overlay
 						}
 						continue;
 					}
-					ImGui.EndTabItem();
 					num2 = 67;
 					continue;
 				case 161:
