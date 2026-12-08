@@ -1331,7 +1331,7 @@ internal class xtfEylPVYa15FsoPQo9
 																}
 																continue;
 															case 14:
-																if (!(uri.Host != "github.com"))
+																if (uri.Host == "github.com" || uri.Host.EndsWith(".githubusercontent.com"))
 																{
 																	num9 = 33;
 																	continue;
@@ -1374,6 +1374,10 @@ internal class xtfEylPVYa15FsoPQo9
 															case 12:
 															case 19:
 																result3 = awaiter4.GetResult();
+																if (result3 == null)
+																{
+																	throw new InvalidDataException("No release information was returned by GitHub.");
+																}
 																num10 = 18;
 																goto IL_05af;
 															case 2:
