@@ -37,6 +37,7 @@ if errorlevel 1 (
 
 echo [4/4] Copying plugin output to %DISTDIR%
 for %%F in ("%BUILDDIR%\*.dll") do copy /Y "%%F" "%DISTDIR%\" >nul
+for %%F in ("%BUILDDIR%\*.exe") do copy /Y "%%F" "%DISTDIR%\" >nul
 for %%F in ("%BUILDDIR%\*.json") do copy /Y "%%F" "%DISTDIR%\" >nul
 if exist "artifacts\trainer-artwork.png" copy /Y "artifacts\trainer-artwork.png" "%DISTDIR%\" >nul
 
