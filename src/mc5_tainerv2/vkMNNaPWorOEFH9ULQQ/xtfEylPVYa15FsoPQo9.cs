@@ -1587,7 +1587,7 @@ internal class xtfEylPVYa15FsoPQo9
 									}
 									continue;
 								case 19:
-									text = "https://api.github.com/repos/BLACKMC5/mc5black/releases/latest";
+									text = "https://api.github.com/repos/TheCodingDad-TisonK/tcd_trainer/releases/latest";
 									num4 = 16;
 									if (_003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_002Dfc7206448a72_007D.m_6749bb49a7b047a79232a976fee0899b.m_33a251fd30fb4a5294ef7a4f7be455ac == 0)
 									{
@@ -3400,7 +3400,7 @@ internal class xtfEylPVYa15FsoPQo9
 			{
 				UserAgent = 
 				{
-					new ProductInfoHeaderValue("MC5Trainer", "1.0")
+					new ProductInfoHeaderValue("TCDTrainer", "1.0")
 				},
 				Accept = 
 				{

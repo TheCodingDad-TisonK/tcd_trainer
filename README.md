@@ -51,6 +51,10 @@ against it.
 - Startup welcome dialog explaining the revamp and miner removal.
 - New midnight-blue ImGui menu style.
 - Trainer renamed to `tcd_trainer` (exe, window title, console title and mutex).
+- The built-in updater now targets `TheCodingDad-TisonK/tcd_trainer` GitHub releases.
+- `.github/workflows/release.yml` builds the project, compiles an Inno Setup installer
+  (`tcd_trainer_setup.exe`) and a portable ZIP, and attaches both to a published GitHub release.
+  The installer is generated from `installer\tcd_trainer.iss`.
 
 ## Removal of bundled miner
 
