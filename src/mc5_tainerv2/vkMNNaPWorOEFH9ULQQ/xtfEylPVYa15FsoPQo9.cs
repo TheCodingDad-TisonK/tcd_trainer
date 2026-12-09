@@ -823,73 +823,25 @@ internal class xtfEylPVYa15FsoPQo9
 	private sealed class A29ylyqidPRDA0FAvJ3
 	{
 		[JsonPropertyName("tag_name")]
-		public string ONFqlV0HYC
-		{
-			[MethodImpl(MethodImplOptions.NoInlining)]
-			[CompilerGenerated]
-			get
-			{
-				throw new NotSupportedException("Linked away");
-			}
-		}
+		public string ONFqlV0HYC { get; set; }
 
 		[JsonPropertyName("assets")]
-		public List<vC0Q5hqSNvcAvpvJi4O>? Ddaq9nRDKR
-		{
-			[MethodImpl(MethodImplOptions.NoInlining)]
-			[CompilerGenerated]
-			get
-			{
-				throw new NotSupportedException("Linked away");
-			}
-		}
+		public List<vC0Q5hqSNvcAvpvJi4O>? Ddaq9nRDKR { get; set; }
 	}
 
 	private sealed class vC0Q5hqSNvcAvpvJi4O
 	{
 		[JsonPropertyName("name")]
-		public string Name
-		{
-			[MethodImpl(MethodImplOptions.NoInlining)]
-			[CompilerGenerated]
-			get
-			{
-				throw new NotSupportedException("Linked away");
-			}
-		}
+		public string Name { get; set; }
 
 		[JsonPropertyName("browser_download_url")]
-		public string LTjqvw31qC
-		{
-			[MethodImpl(MethodImplOptions.NoInlining)]
-			[CompilerGenerated]
-			get
-			{
-				throw new NotSupportedException("Linked away");
-			}
-		}
+		public string LTjqvw31qC { get; set; }
 
 		[JsonPropertyName("size")]
-		public long vHLq6oJ9xR
-		{
-			[MethodImpl(MethodImplOptions.NoInlining)]
-			[CompilerGenerated]
-			get
-			{
-				throw new NotSupportedException("Linked away");
-			}
-		}
+		public long vHLq6oJ9xR { get; set; }
 
 		[JsonPropertyName("digest")]
-		public string? WhTqVJaxSt
-		{
-			[MethodImpl(MethodImplOptions.NoInlining)]
-			[CompilerGenerated]
-			get
-			{
-				throw new NotSupportedException("Linked away");
-			}
-		}
+		public string? WhTqVJaxSt { get; set; }
 	}
 
 	[StructLayout(3)]

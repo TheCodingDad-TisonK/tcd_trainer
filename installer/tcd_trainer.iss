@@ -1,5 +1,5 @@
 #define MyAppName "tcd_trainer"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "TisonK"
 #define MyAppExeName "tcd_trainer.exe"
 

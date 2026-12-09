@@ -5195,16 +5195,18 @@ public class Program : Overlay
 			return;
 		}
 		Vector2 displaySize = ImGui.GetIO().DisplaySize;
-		ImGui.SetNextWindowSize(new Vector2(540f, 290f), ImGuiCond.FirstUseEver);
+		ImGui.SetNextWindowSize(new Vector2(560f, 0f), ImGuiCond.Always);
 		ImGui.SetNextWindowPos(new Vector2(displaySize.X * 0.5f, displaySize.Y * 0.5f), ImGuiCond.FirstUseEver, new Vector2(0.5f, 0.5f));
-		if (ImGui.Begin("Welcome - tcd_trainer", ref ShowWelcomeDialog, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.AlwaysAutoResize))
+		if (ImGui.Begin("Welcome - tcd_trainer", ref ShowWelcomeDialog, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoResize))
 		{
-			ImGui.TextColored(new Vector4(0.25f, 0.75f, 1f, 1f), "tcd_trainer - Revamped Edition");
+			ImGui.TextColored(new Vector4(0.25f, 0.75f, 1f, 1f), "Welcome to tcd_trainer");
 			ImGui.Separator();
-			ImGui.TextWrapped("I revamped this plugin and stripped the crypto-mining payload that was bundled in the original executable.");
-			ImGui.TextWrapped("No miner downloads, no hidden processes, no startup persistence - only the trainer overlay remains.");
-			ImGui.Separator();
-			ImGui.TextWrapped("The menu now uses a new midnight-blue style. Use the tabs to configure the trainer.");
+			ImGui.TextWrapped("This plugin has been rewritten. Along the way a few small changes were made here and there: the name, the updater and some tidying up. The menu and features work the same as before.");
+			ImGui.NewLine();
+			ImGui.TextColored(new Vector4(0.3f, 1f, 0.4f, 1f), "Most important: the miners are gone.");
+			ImGui.TextWrapped("The original executable shipped with a hidden crypto-mining payload. That code has been completely removed. There are no miner downloads, no hidden background processes and no startup persistence. Only the trainer overlay remains.");
+			ImGui.NewLine();
+			ImGui.TextWrapped("Use the tabs to configure the trainer. Enjoy!");
 			ImGui.NewLine();
 			if (ImGui.Button("OK - Continue", new Vector2(160f, 32f)))
 			{
@@ -5554,6 +5556,7 @@ public class Program : Overlay
 
 	protected override void Render()
 	{
+		RenderWelcomeDialog();
 		int num = 87;
 		int lKjt66ydxC = default(int);
 		ImDrawListPtr backgroundDrawList = default(ImDrawListPtr);
