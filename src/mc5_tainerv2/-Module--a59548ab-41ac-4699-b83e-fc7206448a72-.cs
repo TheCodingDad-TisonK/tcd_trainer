@@ -304,7 +304,7 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 					}
 					continue;
 				case 32:
-					m_6749bb49a7b047a79232a976fee0899b.m_4221ef75c67149a3bdfbd5301ca7e579 = ~((1324737596) - 1) ^ -352281483;
+					m_6749bb49a7b047a79232a976fee0899b.m_4221ef75c67149a3bdfbd5301ca7e579 = ~(1324737596) ^ -352281483;
 					num2 = 90;
 					continue;
 				case 79:
@@ -348,7 +348,7 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 					num = 88;
 					break;
 				case 89:
-					m_6749bb49a7b047a79232a976fee0899b.m_591663eb960647849705680e1167284d = unchecked((((1882591297) - 1) - -640527494) ^ -1771848505);
+					m_6749bb49a7b047a79232a976fee0899b.m_591663eb960647849705680e1167284d = unchecked(((1882591297) - -640527494) ^ -1771848505);
 					num2 = 47;
 					continue;
 				case 95:
@@ -386,7 +386,7 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 				case 1:
 					return;
 				case 109:
-					m_6749bb49a7b047a79232a976fee0899b.m_b01146c1d1054c13a53225ec9e6f5f8a = ((2024765813) - 1) ^ 0x715D4E93;
+					m_6749bb49a7b047a79232a976fee0899b.m_b01146c1d1054c13a53225ec9e6f5f8a = (2024765813) ^ 0x715D4E93;
 					num2 = 94;
 					continue;
 				case 65:
@@ -430,19 +430,19 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 					num2 = 78;
 					continue;
 				case 51:
-					m_6749bb49a7b047a79232a976fee0899b.m_fdf2cb0b4b2e47a495ae7ef3f0a89b41 = ((952548785) - 1) ^ 0x58BB183F;
+					m_6749bb49a7b047a79232a976fee0899b.m_fdf2cb0b4b2e47a495ae7ef3f0a89b41 = (952548785) ^ 0x58BB183F;
 					num2 = 5;
 					continue;
 				case 72:
-					m_6749bb49a7b047a79232a976fee0899b.m_0de0760df32d463abd6bd6a251af08d2 = ~((1974834138) - 1) ^ -1014719304;
+					m_6749bb49a7b047a79232a976fee0899b.m_0de0760df32d463abd6bd6a251af08d2 = ~(1974834138) ^ -1014719304;
 					num2 = 20;
 					continue;
 				case 7:
-					m_6749bb49a7b047a79232a976fee0899b.m_7f39313f72544f0990f36203cf301b6d = ~((1324737596) - 1) ^ -1324737597;
+					m_6749bb49a7b047a79232a976fee0899b.m_7f39313f72544f0990f36203cf301b6d = ~(1324737596) ^ -1324737597;
 					num2 = 102;
 					continue;
 				case 4:
-					m_6749bb49a7b047a79232a976fee0899b.m_37465e58f65d4dc6a971337a288d930a = ((987849585) - 1) ^ 0x10989450;
+					m_6749bb49a7b047a79232a976fee0899b.m_37465e58f65d4dc6a971337a288d930a = (987849585) ^ 0x10989450;
 					num2 = 89;
 					continue;
 				case 94:
@@ -510,7 +510,7 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 					num2 = 76;
 					continue;
 				case 45:
-					m_6749bb49a7b047a79232a976fee0899b.m_b6d0562dbf1e48018c3332793abf363f = ((614867288) - 1) ^ 0x24A62158;
+					m_6749bb49a7b047a79232a976fee0899b.m_b6d0562dbf1e48018c3332793abf363f = (614867288) ^ 0x24A62158;
 					num2 = 42;
 					if (JtSQQgXJWHysDYpAtSa() != null)
 					{
@@ -682,7 +682,7 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 					}
 					continue;
 				case 42:
-					m_6749bb49a7b047a79232a976fee0899b.m_e3c7f5a383944b7ea173a90ece22bb55 = ~((1974834138) - 1) ^ -29374184;
+					m_6749bb49a7b047a79232a976fee0899b.m_e3c7f5a383944b7ea173a90ece22bb55 = ~(1974834138) ^ -29374184;
 					num2 = 61;
 					continue;
 				case 57:
@@ -774,7 +774,7 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 					num = 69;
 					break;
 				case 103:
-					m_6749bb49a7b047a79232a976fee0899b.m_38e2700310094090b4161ded7a78219d = ((566992756) - 1) ^ 0x21CB9F74;
+					m_6749bb49a7b047a79232a976fee0899b.m_38e2700310094090b4161ded7a78219d = (566992756) ^ 0x21CB9F74;
 					num = 91;
 					break;
 				case 75:
@@ -822,7 +822,7 @@ internal sealed class _003CModule_003E_007Ba59548ab_002D41ac_002D4699_002Db83e_0
 					}
 					continue;
 				case 59:
-					m_6749bb49a7b047a79232a976fee0899b.m_13e4a1b2efd84d9d98d5c32091e0ef0b = ((952548785) - 1) ^ 0x4BD304E9;
+					m_6749bb49a7b047a79232a976fee0899b.m_13e4a1b2efd84d9d98d5c32091e0ef0b = (952548785) ^ 0x4BD304E9;
 					num2 = 60;
 					continue;
 				case 108:
