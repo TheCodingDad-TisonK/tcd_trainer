@@ -5195,6 +5195,7 @@ public class Program : Overlay
 			return;
 		}
 		Vector2 displaySize = ImGui.GetIO().DisplaySize;
+		ImGui.SetNextWindowFocus();
 		ImGui.SetNextWindowSize(new Vector2(560f, 0f), ImGuiCond.Always);
 		ImGui.SetNextWindowPos(new Vector2(displaySize.X * 0.5f, displaySize.Y * 0.5f), ImGuiCond.FirstUseEver, new Vector2(0.5f, 0.5f));
 		if (ImGui.Begin("Welcome - tcd_trainer", ref ShowWelcomeDialog, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoResize))
